@@ -21,7 +21,7 @@ export default function SignupPage() {
     if (!loading && user) {
       const hasOrganizations = userHasOrganization(user);
       if (hasOrganizations) {
-        router.replace('/dashboard');
+        router.replace('/menu');
       } else {
         router.replace('/dashboard/organizations');
       }

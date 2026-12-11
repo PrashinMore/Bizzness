@@ -31,6 +31,7 @@ export class ReportsController {
     return user.organizations.map((org) => org.id);
   }
 
+  /*
   @Get('sales')
   async getSalesReport(
     @Req() req: RequestWithUser,
@@ -88,4 +89,5 @@ export class ReportsController {
     const organizationIds = this.getOrganizationIds(req.user);
     return this.reportsService.getExpenseReport(from, to, organizationIds);
   }
+  */
 }

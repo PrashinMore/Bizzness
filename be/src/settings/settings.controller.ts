@@ -43,6 +43,7 @@ export class SettingsController {
     return user.organizations[0].id;
   }
 
+  /*
   @Get()
   getSettings(@Req() req: RequestWithUser) {
     const organizationId = this.getFirstOrganizationId(req.user);
@@ -126,4 +127,5 @@ export class SettingsController {
     const organizationId = this.getFirstOrganizationId(req.user);
     return this.settingsService.updateOrganizationSettings(dto, organizationId);
   }
+  */
 }

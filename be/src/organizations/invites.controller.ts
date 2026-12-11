@@ -33,7 +33,7 @@ export class InvitesController {
    * Get all pending invites for the current user
    * GET /api/invites/my
    */
-  @Get('my')
+  // @Get('my')
   getMyInvites(@Req() req: RequestWithUser): Promise<OrganizationInvite[]> {
     return this.invitesService.getMyInvites(req.user.email);
   }
@@ -42,8 +42,8 @@ export class InvitesController {
    * Get all invites for an organization (admin only)
    * GET /api/invites/organization/:organizationId
    */
-  @Roles('admin')
-  @Get('organization/:organizationId')
+  // @Roles('admin')
+  // @Get('organization/:organizationId')
   getOrganizationInvites(
     @Param('organizationId', new ParseUUIDPipe({ version: '4' }))
     organizationId: string,
@@ -60,8 +60,8 @@ export class InvitesController {
    * Create an invite for an organization (admin only)
    * POST /api/invites/organization/:organizationId
    */
-  @Roles('admin')
-  @Post('organization/:organizationId')
+  // @Roles('admin')
+  // @Post('organization/:organizationId')
   createInvite(
     @Param('organizationId', new ParseUUIDPipe({ version: '4' }))
     organizationId: string,
@@ -80,7 +80,7 @@ export class InvitesController {
    * Respond to an invite by ID
    * POST /api/invites/:id/respond
    */
-  @Post(':id/respond')
+  // @Post(':id/respond')
   respondToInvite(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Body() respondDto: RespondInviteDto,
@@ -98,7 +98,7 @@ export class InvitesController {
    * Respond to an invite by token (for email links)
    * POST /api/invites/token/respond
    */
-  @Post('token/respond')
+  // @Post('token/respond')
   respondToInviteByToken(
     @Body() respondDto: RespondInviteByTokenDto,
     @Req() req: RequestWithUser,
@@ -115,8 +115,8 @@ export class InvitesController {
    * Cancel an invite (admin only)
    * DELETE /api/invites/:id
    */
-  @Roles('admin')
-  @Delete(':id')
+  // @Roles('admin')
+  // @Delete(':id')
   cancelInvite(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Req() req: RequestWithUser,
@@ -128,8 +128,8 @@ export class InvitesController {
    * Resend an invite (admin only)
    * POST /api/invites/:id/resend
    */
-  @Roles('admin')
-  @Post(':id/resend')
+  // @Roles('admin')
+  // @Post(':id/resend')
   resendInvite(
     @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
     @Req() req: RequestWithUser,

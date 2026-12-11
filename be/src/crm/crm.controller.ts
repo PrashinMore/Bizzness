@@ -54,6 +54,7 @@ export class CrmController {
     return user.organizations[0].id;
   }
 
+  /*
   @Get('dashboard')
   async getDashboard(@Req() req: RequestWithUser) {
     const organizationIds = this.getOrganizationIds(req.user);
@@ -292,4 +293,5 @@ export class CrmController {
       organizationId,
     );
   }
+  */
 }

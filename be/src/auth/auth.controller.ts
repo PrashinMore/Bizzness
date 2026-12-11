@@ -31,12 +31,12 @@ export class AuthController {
     return this.authService.refreshToken(refreshTokenDto.refreshToken);
   }
 
-  @UseGuards(JwtAuthGuard)
-  @Post('reset-password')
-  resetPassword(
-    @Req() req: RequestWithUser,
-    @Body() resetPasswordDto: ResetPasswordDto,
-  ): Promise<void> {
-    return this.authService.resetPassword(req.user, resetPasswordDto);
-  }
+  // @UseGuards(JwtAuthGuard)
+  // @Post('reset-password')
+  // resetPassword(
+  //   @Req() req: RequestWithUser,
+  //   @Body() resetPasswordDto: ResetPasswordDto,
+  // ): Promise<void> {
+  //   return this.authService.resetPassword(req.user, resetPasswordDto);
+  // }
 }

@@ -27,6 +27,7 @@ export class DashboardController {
     return user.organizations.map((org) => org.id);
   }
 
+  /*
   @Get('summary')
   getTodaySummary(@Req() req: RequestWithUser) {
     const organizationIds = this.getOrganizationIds(req.user);
@@ -71,4 +72,5 @@ export class DashboardController {
     const organizationIds = this.getOrganizationIds(req.user);
     return this.dashboardService.getExpensesSummary(organizationIds);
   }
+  */
 }
