@@ -50,40 +50,40 @@ export class OutletsController {
     return this.outletsService.findAll(organizationIds);
   }
 
-  @Get(':id')
-  findOne(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Req() req: RequestWithUser,
-  ): Promise<Outlet> {
-    const organizationIds = this.getOrganizationIds(req.user);
-    return this.outletsService.findOne(id, organizationIds);
-  }
-
-  @Post()
-  create(
-    @Body() createDto: CreateOutletDto,
-    @Req() req: RequestWithUser,
-  ): Promise<Outlet> {
-    const organizationId = this.getFirstOrganizationId(req.user);
-    return this.outletsService.create(createDto, organizationId);
-  }
-
-  @Patch(':id')
-  update(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Body() updateDto: UpdateOutletDto,
-    @Req() req: RequestWithUser,
-  ): Promise<Outlet> {
-    const organizationIds = this.getOrganizationIds(req.user);
-    return this.outletsService.update(id, updateDto, organizationIds);
-  }
-
-  @Delete(':id')
-  remove(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Req() req: RequestWithUser,
-  ): Promise<void> {
-    const organizationIds = this.getOrganizationIds(req.user);
-    return this.outletsService.remove(id, organizationIds);
-  }
+  // @Get(':id')
+  // findOne(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Outlet> {
+  //   const organizationIds = this.getOrganizationIds(req.user);
+  //   return this.outletsService.findOne(id, organizationIds);
+  // }
+  //
+  // @Post()
+  // create(
+  //   @Body() createDto: CreateOutletDto,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Outlet> {
+  //   const organizationId = this.getFirstOrganizationId(req.user);
+  //   return this.outletsService.create(createDto, organizationId);
+  // }
+  //
+  // @Patch(':id')
+  // update(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Body() updateDto: UpdateOutletDto,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Outlet> {
+  //   const organizationIds = this.getOrganizationIds(req.user);
+  //   return this.outletsService.update(id, updateDto, organizationIds);
+  // }
+  //
+  // @Delete(':id')
+  // remove(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<void> {
+  //   const organizationIds = this.getOrganizationIds(req.user);
+  //   return this.outletsService.remove(id, organizationIds);
+  // }
 }

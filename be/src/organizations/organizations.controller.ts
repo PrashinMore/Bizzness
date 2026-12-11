@@ -32,13 +32,13 @@ export class OrganizationsController {
     return this.organizationsService.findAll(req.user.id, req.user.role);
   }
 
-  @Get(':id')
-  findOne(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Req() req: RequestWithUser,
-  ): Promise<Organization> {
-    return this.organizationsService.findOne(id, req.user.id, req.user.role);
-  }
+  // @Get(':id')
+  // findOne(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Organization> {
+  //   return this.organizationsService.findOne(id, req.user.id, req.user.role);
+  // }
 
   @Roles('admin')
   @Post()
@@ -49,41 +49,41 @@ export class OrganizationsController {
     return this.organizationsService.create(createDto, req.user.id);
   }
 
-  @Roles('admin')
-  @Patch(':id')
-  update(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Body() updateDto: UpdateOrganizationDto,
-    @Req() req: RequestWithUser,
-  ): Promise<Organization> {
-    return this.organizationsService.update(
-      id,
-      updateDto,
-      req.user.id,
-      req.user.role,
-    );
-  }
-
-  @Roles('admin')
-  @Delete(':id')
-  remove(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Req() req: RequestWithUser,
-  ): Promise<void> {
-    return this.organizationsService.remove(id, req.user.id, req.user.role);
-  }
-
-  /**
-   * Remove a user from an organization (admin only)
-   * Note: Users are added via invites, not direct assignment
-   */
-  @Roles('admin')
-  @Delete(':id/users/:userId')
-  removeUser(
-    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
-    @Param('userId', new ParseUUIDPipe({ version: '4' })) userId: string,
-    @Req() req: RequestWithUser,
-  ): Promise<Organization> {
-    return this.organizationsService.removeUser(id, userId, req.user.role);
-  }
+  // @Roles('admin')
+  // @Patch(':id')
+  // update(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Body() updateDto: UpdateOrganizationDto,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Organization> {
+  //   return this.organizationsService.update(
+  //     id,
+  //     updateDto,
+  //     req.user.id,
+  //     req.user.role,
+  //   );
+  // }
+  //
+  // @Roles('admin')
+  // @Delete(':id')
+  // remove(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<void> {
+  //   return this.organizationsService.remove(id, req.user.id, req.user.role);
+  // }
+  //
+  // /**
+  //  * Remove a user from an organization (admin only)
+  //  * Note: Users are added via invites, not direct assignment
+  //  */
+  // @Roles('admin')
+  // @Delete(':id/users/:userId')
+  // removeUser(
+  //   @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  //   @Param('userId', new ParseUUIDPipe({ version: '4' })) userId: string,
+  //   @Req() req: RequestWithUser,
+  // ): Promise<Organization> {
+  //   return this.organizationsService.removeUser(id, userId, req.user.role);
+  // }
 }

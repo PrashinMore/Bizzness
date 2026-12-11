@@ -295,9 +295,9 @@ export function MarketingLanding() {
   const { user } = useAuth();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const primaryCta = user ? { href: '/dashboard', label: 'Go to Dashboard' } : { href: '/signup', label: 'Start Free for 90 Days' };
+  const primaryCta = user ? { href: '/menu', label: 'Go to Menu & Checkout' } : { href: '/signup', label: 'Start Free for 90 Days' };
   const secondaryCta = user
-    ? { href: '/sales/new', label: 'Record Sale' }
+    ? { href: '/products', label: 'Manage Inventory' }
     : { href: '#how-it-works', label: 'See How It Works' };
 
   return (
@@ -338,8 +338,8 @@ export function MarketingLanding() {
             <MarketingButton href="/login" variant="secondary" className="px-4 py-2">
               Log In
             </MarketingButton>
-            <MarketingButton href={user ? '/dashboard' : '/signup'} variant="primary" className="px-4 py-2">
-              {user ? 'Dashboard' : 'Get Started'}
+            <MarketingButton href={user ? '/menu' : '/signup'} variant="primary" className="px-4 py-2">
+              {user ? 'Menu & Checkout' : 'Get Started'}
             </MarketingButton>
           </div>
 
@@ -372,8 +372,8 @@ export function MarketingLanding() {
               <MarketingButton href="/login" variant="secondary" className="w-full">
                 Log In
               </MarketingButton>
-              <MarketingButton href={user ? '/dashboard' : '/signup'} variant="primary" className="w-full">
-                {user ? 'Dashboard' : 'Get Started'}
+              <MarketingButton href={user ? '/menu' : '/signup'} variant="primary" className="w-full">
+                {user ? 'Menu & Checkout' : 'Get Started'}
               </MarketingButton>
             </div>
           </nav>
@@ -596,13 +596,13 @@ export function MarketingLanding() {
             </h2>
             <div className="mt-8">
               <Link
-                href={user ? '/dashboard' : '/signup'}
+                href={user ? '/menu' : '/signup'}
                 className={cn(
                   'inline-flex items-center justify-center rounded-sm bg-accent px-8 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-accent-dark',
                   ui.focusRing,
                 )}
               >
-                {user ? 'Go to Dashboard' : 'Start Free for 90 Days'}
+                {user ? 'Go to Menu & Checkout' : 'Start Free for 90 Days'}
               </Link>
             </div>
           </div>

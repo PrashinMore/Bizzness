@@ -15,6 +15,7 @@ import {
   CreditCard,
   HandCoins,
   LayoutGrid,
+  Lock,
   LogOut,
   Package,
   Settings as SettingsIcon,
@@ -27,6 +28,7 @@ type NavItem = {
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   enabled?: boolean;
+  disabled?: boolean;
 };
 
 export function SideNav() {
@@ -42,19 +44,20 @@ export function SideNav() {
   const organizationId = user?.organizations?.[0]?.id ?? null;
 
   useEffect(() => {
-    async function loadSettings() {
-      if (!token || !organizationId) return;
-      try {
-        const data = await settingsApi.get(token);
-        setSettings(data);
-      } catch (err) {
-        const message = err instanceof Error ? err.message : '';
-        if (!message.includes('assigned to at least one organization')) {
-          console.error('Failed to load settings:', err);
-        }
-      }
-    }
-    loadSettings();
+    // Settings endpoint is currently disabled on the backend.
+    // async function loadSettings() {
+    //   if (!token || !organizationId) return;
+    //   try {
+    //     const data = await settingsApi.get(token);
+    //     setSettings(data);
+    //   } catch (err) {
+    //     const message = err instanceof Error ? err.message : '';
+    //     if (!message.includes('assigned to at least one organization')) {
+    //       console.error('Failed to load settings:', err);
+    //     }
+    //   }
+    // }
+    // loadSettings();
   }, [token, organizationId]);
 
   const toggle = () => {
@@ -86,17 +89,17 @@ export function SideNav() {
   const businessLogo = settings?.businessLogo;
 
   const navItems: NavItem[] = [
-    { label: 'Dashboard', href: '/dashboard', icon: LayoutGrid },
+    { label: 'Dashboard', href: '/dashboard', icon: LayoutGrid, disabled: true },
     { label: 'Menu & Checkout', href: '/menu', icon: CreditCard },
-    { label: 'Expenses', href: '/expenses', icon: HandCoins },
-    { label: 'Sales', href: '/sales', icon: ClipboardList },
-    { label: 'Users', href: '/users', icon: Users },
+    { label: 'Expenses', href: '/expenses', icon: HandCoins, disabled: true },
+    { label: 'Sales', href: '/sales', icon: ClipboardList, disabled: true },
+    { label: 'Users', href: '/users', icon: Users, disabled: true },
     { label: 'Inventory', href: '/products', icon: Package },
-    { label: 'Tables', href: '/dashboard/tables', icon: Store, enabled: settings?.enableTables },
-    { label: 'CRM', href: '/crm', icon: Users, enabled: settings?.enableCRM },
-    { label: 'Outlets', href: '/dashboard/outlets', icon: Store },
-    { label: 'Reports', href: '/reports', icon: ChartColumn },
-    { label: 'Settings', href: '/settings', icon: SettingsIcon },
+    { label: 'Tables', href: '/dashboard/tables', icon: Store, disabled: true },
+    { label: 'CRM', href: '/crm', icon: Users, disabled: true },
+    { label: 'Outlets', href: '/dashboard/outlets', icon: Store, disabled: true },
+    { label: 'Reports', href: '/reports', icon: ChartColumn, disabled: true },
+    { label: 'Settings', href: '/settings', icon: SettingsIcon, disabled: true },
   ];
 
   const handleLogout = () => {
@@ -206,18 +209,33 @@ export function SideNav() {
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2 py-3">
             {navItems
               .filter((item) => item.enabled !== false)
-              .map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={linkClasses(item.href)}
-                  prefetch={false}
-                >
-                  {activeIndicator(item.href)}
-                  <item.icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              ))}
+              .map((item) =>
+                item.disabled ? (
+                  <div
+                    key={item.href}
+                    aria-disabled="true"
+                    title="This module is currently disabled"
+                    className="relative flex cursor-not-allowed select-none items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-paper/35 opacity-55"
+                  >
+                    <span className="flex items-center gap-2">
+                      <item.icon className="h-4 w-4" />
+                      {item.label}
+                    </span>
+                    <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </div>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={linkClasses(item.href)}
+                    prefetch={false}
+                  >
+                    {activeIndicator(item.href)}
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                  </Link>
+                ),
+              )}
           </div>
           <div className="border-t border-ink-light p-2">
             <button
@@ -239,26 +257,38 @@ export function SideNav() {
           {navItems
             .filter(
               (item) =>
-                ['/dashboard', '/sales', '/products', '/crm', '/settings'].includes(item.href) &&
+                ['/dashboard', '/menu', '/sales', '/products', '/settings'].includes(item.href) &&
                 item.enabled !== false,
             )
-            .map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'flex flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium',
-                  ui.focusRing,
-                  pathname?.startsWith(item.href)
-                    ? 'bg-accent-muted text-ink'
-                    : 'text-muted',
-                )}
-                prefetch={false}
-              >
-                <item.icon className="h-4 w-4" />
-                {item.label.split(' ')[0]}
-              </Link>
-            ))}
+            .map((item) =>
+              item.disabled ? (
+                <span
+                  key={item.href}
+                  aria-disabled="true"
+                  title="This module is currently disabled"
+                  className="flex cursor-not-allowed select-none flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium text-muted/40 opacity-50"
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.label.split(' ')[0]}
+                </span>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    'flex flex-col items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] font-medium',
+                    ui.focusRing,
+                    pathname?.startsWith(item.href)
+                      ? 'bg-accent-muted text-ink'
+                      : 'text-muted',
+                  )}
+                  prefetch={false}
+                >
+                  <item.icon className="h-4 w-4" />
+                  {item.label.split(' ')[0]}
+                </Link>
+              ),
+            )}
         </div>
       </nav>
     </>

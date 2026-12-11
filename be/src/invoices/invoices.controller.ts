@@ -45,6 +45,7 @@ export class InvoicesController {
     return orgId;
   }
 
+  /*
   @Post('from-sale/:saleId')
   async createFromSale(
     @Req() req: RequestWithUser,
@@ -188,4 +189,5 @@ export class InvoicesController {
       pdfUrl: invoice.pdfUrl,
     };
   }
+  */
 }

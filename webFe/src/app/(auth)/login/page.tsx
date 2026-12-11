@@ -18,7 +18,7 @@ export default function LoginPage() {
   useEffect(() => {
     if (!loading && user) {
       if (userHasOrganization(user)) {
-        router.replace('/dashboard');
+        router.replace('/menu');
       } else {
         router.replace('/dashboard/organizations');
       }

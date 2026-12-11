@@ -56,7 +56,7 @@ export default function OrganizationsManagementPage() {
 
   useEffect(() => {
     if (!loading && user && needsOnboarding && user.role !== 'admin') {
-      router.replace('/dashboard');
+      router.replace('/menu');
     }
   }, [loading, user, needsOnboarding, router]);
 
@@ -138,7 +138,7 @@ export default function OrganizationsManagementPage() {
       await refreshOutlets();
 
       if (wasFirstOrganization) {
-        router.replace('/dashboard');
+        router.replace('/menu');
       }
     } catch (err) {
       if (err instanceof Error) {

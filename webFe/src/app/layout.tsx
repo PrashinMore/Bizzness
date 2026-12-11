@@ -5,6 +5,7 @@ import { OutletProviderWrapper } from '@/components/outlet-provider-wrapper';
 import { ConditionalSideNav } from '@/components/conditional-side-nav';
 import { ConditionalContentWrapper } from '@/components/conditional-content-wrapper';
 import { OrganizationOnboardingGate } from '@/components/organization-onboarding-gate';
+import { ModuleAccessGate } from '@/components/module-access-gate';
 import { fraunces, ibmPlexSans } from '@/lib/app-fonts';
 
 export const metadata: Metadata = {
@@ -37,7 +38,9 @@ export default function RootLayout({
           <OutletProviderWrapper>
             <OrganizationOnboardingGate>
               <ConditionalSideNav />
-              <ConditionalContentWrapper>{children}</ConditionalContentWrapper>
+              <ConditionalContentWrapper>
+                <ModuleAccessGate>{children}</ModuleAccessGate>
+              </ConditionalContentWrapper>
             </OrganizationOnboardingGate>
           </OutletProviderWrapper>
         </AuthProvider>

@@ -47,6 +47,7 @@ export class TablesController {
     return user.organizations[0].id;
   }
 
+  /*
   @Post()
   create(@Req() req: RequestWithUser, @Body() createTableDto: CreateTableDto) {
     const organizationId = this.getFirstOrganizationId(req.user);
@@ -144,4 +145,5 @@ export class TablesController {
       organizationIds,
     );
   }
+  */
 }

@@ -86,6 +86,7 @@ export default function MenuPage() {
   // Prompt banner state: "Track ingredients for <dish>?" shown after the most
   // recent checkout if we detected a RECIPE product with no recipe attached.
   const [recipePrompt, setRecipePrompt] = useState<Product | null>(null);
+  const [menuRefreshKey, setMenuRefreshKey] = useState(0);
 
   // Get unique categories from all menu items for the filter dropdown
   const availableCategories = useMemo(() => {
@@ -98,32 +99,32 @@ export default function MenuPage() {
     return Array.from(categories).sort();
   }, [allMenuItems]);
 
-  // Load settings and tables
+  // Settings, Tables, and CRM endpoints are currently disabled on the backend.
   useEffect(() => {
-    async function loadSettingsAndTables() {
-      if (!token) return;
-      try {
-        const settings = await settingsApi.get(token);
-        setTablesEnabled(settings.enableTables);
-        setCrmEnabled(settings.enableCRM || false);
-        setLoyaltyEnabled(settings.enableLoyalty || false);
-        
-        if (settings.enableTables) {
-          try {
-            const tablesData = await tablesApi.list(token);
-            setTables(tablesData);
-          } catch (err) {
-            console.error('Failed to load tables:', err);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load settings:', err);
-      }
-    }
-
-    if (!loading && user && token) {
-      loadSettingsAndTables();
-    }
+    // async function loadSettingsAndTables() {
+    //   if (!token) return;
+    //   try {
+    //     const settings = await settingsApi.get(token);
+    //     setTablesEnabled(settings.enableTables);
+    //     setCrmEnabled(settings.enableCRM || false);
+    //     setLoyaltyEnabled(settings.enableLoyalty || false);
+    //
+    //     if (settings.enableTables) {
+    //       try {
+    //         const tablesData = await tablesApi.list(token);
+    //         setTables(tablesData);
+    //       } catch (err) {
+    //         console.error('Failed to load tables:', err);
+    //       }
+    //     }
+    //   } catch (err) {
+    //     console.error('Failed to load settings:', err);
+    //   }
+    // }
+    //
+    // if (!loading && user && token) {
+    //   loadSettingsAndTables();
+    // }
   }, [loading, user, token]);
 
   // Search for customer when phone number changes
@@ -305,7 +306,7 @@ export default function MenuPage() {
     if (!loading && user && token) {
       loadProducts();
     }
-  }, [loading, user, token, searchQuery, categoryFilter]);
+  }, [loading, user, token, searchQuery, categoryFilter, menuRefreshKey]);
 
   const addToCart = (product: Product) => {
     setCart((prev) => {
@@ -557,14 +558,14 @@ export default function MenuPage() {
         setSelectedRewardId(null);
         setRedemptionDiscount(0);
         const missing = await findMissingRecipe(soldItems);
+        setMenuRefreshKey((k) => k + 1);
         if (missing) {
           setRecipePrompt(missing);
           setToast(`Sale recorded. Want to track ingredients for "${missing.name}"?`);
-          // Stay on menu so the cashier can accept/dismiss. They can still
-          // open the sale from the Sales tab if they want.
+          // Stay on menu so the cashier can accept/dismiss.
           return;
         }
-        router.push(`/sales/${created.id}`);
+        setToast(`Checkout complete! Sale recorded for ₹${Number(created.totalAmount || finalTotalAmount).toFixed(2)}.`);
       }
     } catch (err) {
       handleCheckoutError(err);

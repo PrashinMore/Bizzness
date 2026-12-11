@@ -20,7 +20,7 @@ export function useRequireAuth(requiredRole?: UserRole) {
     }
 
     if (requiredRole && user.role !== requiredRole) {
-      router.replace('/dashboard');
+      router.replace('/menu');
     }
   }, [user, loading, router, requiredRole]);
 

@@ -22,6 +22,7 @@ import { Category } from './entities/category.entity';
 export class CategoriesController {
   constructor(private readonly categoriesService: CategoriesService) {}
 
+  /*
   @Roles('admin')
   @Get()
   findAll(): Promise<Category[]> {
@@ -58,4 +59,5 @@ export class CategoriesController {
   ): Promise<void> {
     return this.categoriesService.remove(id);
   }
+  */
 }

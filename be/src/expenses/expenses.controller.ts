@@ -45,6 +45,7 @@ export class ExpensesController {
     return user.organizations[0].id;
   }
 
+  /*
   @Get()
   findAll(@Req() req: RequestWithUser, @Query() query: ListExpensesDto) {
     const organizationIds = this.getOrganizationIds(req.user);
@@ -101,4 +102,5 @@ export class ExpensesController {
     const organizationIds = this.getOrganizationIds(req.user);
     return this.expensesService.remove(id, organizationIds);
   }
+  */
 }
